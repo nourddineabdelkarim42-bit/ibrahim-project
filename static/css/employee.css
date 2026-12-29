@@ -1,0 +1,66 @@
+.employee-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.employee-filters input,
+.employee-filters select {
+    border: 1px solid #bbbbbb;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 15px;
+    background-color: #ffffff;
+}
+
+.employee-filters input[type="search"] {
+    flex: 1;
+    min-width: 220px;
+}
+
+.appointment-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-action {
+    border: 1px solid;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #ffffff;
+}
+
+.btn-approve {
+    background-color: #1f3a5f;
+    border-color: #1f3a5f;
+    color: #ffffff;
+}
+
+.btn-approve:hover {
+    background-color: #162c48;
+}
+
+.btn-done {
+    background-color: #2e7d32;
+    border-color: #2e7d32;
+    color: #ffffff;
+}
+
+.btn-done:hover {
+    background-color: #1b5e20;
+}
+
+.btn-cancel {
+    border-color: #c62828;
+    color: #c62828;
+}
+
+.btn-cancel:hover {
+    background-color: #fdecea;
+}

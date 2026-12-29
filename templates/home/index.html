@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Municipality{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Hero section -->
+    <section class="hero" id="home">
+        <h1>Municipality Appointment Booking</h1>
+        <p>Book an appointment for municipal documents quickly and easily, without queues.</p>
+        <a class="btn-hero" href="{% url 'book' %}">Book an Appointment</a>
+    </section>
+
+    <!-- Overview section -->
+    <section class="section" id="overview">
+        <h2>Overview</h2>
+        <p>
+            The municipality offers appointments for the document services below.
+            Choose a service, then go to the booking form to pick a date and time.
+        </p>
+        <div class="services-grid">
+            {% for document_type in document_types %}
+                <article class="service-card">
+                    <h3>{{ document_type.name }}</h3>
+                    <p>{{ document_type.description|default:"Service available at the municipality office." }}</p>
+                </article>
+            {% empty %}
+                <p>No services available yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+{% endblock %}

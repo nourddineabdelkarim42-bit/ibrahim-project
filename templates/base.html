@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Municipality{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="{% url 'home' %}#home">Municipality</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}#home">Home</a></li>
+                <li><a href="{% url 'home' %}#overview">Overview</a></li>
+                <li><a href="{% url 'book' %}">Book</a></li>
+                {% if user.is_authenticated %}
+                    {% if user.is_superuser or user.role == "EMPLOYEE" %}
+                        <li><a href="{% url 'manage_appointments' %}">Dashboard</a></li>
+                    {% else %}
+                        <li><a href="{% url 'appointments' %}">Appointments</a></li>
+                    {% endif %}
+                {% endif %}
+            </ul>
+            <div class="nav-actions">
+                {% if user.is_authenticated %}
+                    <span class="nav-user">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+                        <span>{{ user.get_username }}</span>
+                    </span>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-signin">Logout</button>
+                    </form>
+                {% else %}
+                    <a class="btn-login" href="{% url 'login' %}">Login</a>
+                    <a class="btn-signin" href="{% url 'signin' %}">Sign In</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; {% now "Y" %} Municipality. All rights reserved.</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,115 @@
+.auth-box {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    max-width: 440px;
+    margin: 40px auto;
+    padding: 32px 24px;
+}
+
+.auth-box h2 {
+    color: #1f3a5f;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbbbbb;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+/* Password visibility toggle */
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 44px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #1f3a5f;
+    padding: 4px;
+    display: flex;
+}
+
+.toggle-password .icon-eye-off {
+    display: none;
+}
+
+.toggle-password.is-visible .icon-eye {
+    display: none;
+}
+
+.toggle-password.is-visible .icon-eye-off {
+    display: block;
+}
+
+.form-group ul {
+    color: #b71c1c;
+    margin-top: 6px;
+    list-style: none;
+    font-size: 14px;
+}
+
+.btn-auth {
+    background-color: #1f3a5f;
+    color: #ffffff;
+    border: 1px solid #1f3a5f;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+.btn-auth:hover {
+    background-color: #162c48;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.auth-link a {
+    color: #1f3a5f;
+    font-weight: bold;
+}
+
+.message {
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border: 1px solid #bbbbbb;
+}
+
+.message.success {
+    background-color: #e6f4ea;
+    border-color: #2e7d32;
+    color: #1b5e20;
+}
+
+.message.error {
+    background-color: #fdecea;
+    border-color: #c62828;
+    color: #b71c1c;
+}
