@@ -1,0 +1,6 @@
+<nav class="admin-nav">
+    <a href="{% url 'admin_employees' %}" class="{% if active == 'employees' %}active{% endif %}">Employees</a>
+    <a href="{% url 'admin_document_types' %}" class="{% if active == 'document_types' %}active{% endif %}">Document Types</a>
+    <a href="{% url 'admin_appointments' %}" class="{% if active == 'appointments' %}active{% endif %}">Appointments</a>
+    <a href="{% url 'admin_statistics' %}" class="{% if active == 'statistics' %}active{% endif %}">Statistics</a>
+</nav>

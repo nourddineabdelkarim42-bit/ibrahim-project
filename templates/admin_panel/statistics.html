@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Statistics - Municipality{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/appointments.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/employee.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin_panel.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <section class="section" id="admin-statistics">
+        <h2>Statistics</h2>
+        {% include "admin_panel/_messages.html" %}
+        {% include "admin_panel/_nav.html" %}
+
+        <form method="get" class="employee-filters">
+            <select name="period" onchange="this.form.submit()">
+                <option value="" {% if not period %}selected{% endif %}>All time</option>
+                <option value="day" {% if period == "day" %}selected{% endif %}>Last day</option>
+                <option value="week" {% if period == "week" %}selected{% endif %}>Last week</option>
+                <option value="month" {% if period == "month" %}selected{% endif %}>Last month</option>
+            </select>
+            <noscript><button type="submit" class="btn-action btn-approve">Apply</button></noscript>
+        </form>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-value">{{ total_count }}</span>
+                <span class="stat-label">Appointments {% if period %}in period{% else %}in total{% endif %}</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">{{ citizens_count }}</span>
+                <span class="stat-label">Citizens</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">{{ employees_count }}</span>
+                <span class="stat-label">Employees</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">{{ admins_count }}</span>
+                <span class="stat-label">Administrators</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">{{ document_types_count }}</span>
+                <span class="stat-label">Document types</span>
+            </div>
+        </div>
+
+        <div class="panel-grid">
+            <div class="panel">
+                <h3>Appointments by status</h3>
+                {% for row in by_status %}
+                    <div class="bar-row">
+                        <span class="bar-label">{{ row.label }}</span>
+                        <div class="bar-track">
+                            {% if total_count %}
+                                <div class="bar-fill" style="width: {% widthratio row.count total_count 100 %}%"></div>
+                            {% endif %}
+                        </div>
+                        <span class="bar-count">{{ row.count }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="panel">
+                <h3>Appointments by document type</h3>
+                {% for row in by_document_type %}
+                    <div class="bar-row">
+                        <span class="bar-label">{{ row.name }}</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: {{ row.percent }}%"></div>
+                        </div>
+                        <span class="bar-count">{{ row.count }}</span>
+                    </div>
+                {% empty %}
+                    <p class="text-muted">No appointments in this period.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Appointments per day (last 14 days)</h3>
+            {% for row in daily_counts %}
+                <div class="bar-row">
+                    <span class="bar-label">{{ row.date|date:"D d/m/Y" }}</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width: {{ row.percent }}%"></div>
+                    </div>
+                    <span class="bar-count">{{ row.count }}</span>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="panel">
+            <h3>Summary by status</h3>
+            <div class="table-wrapper">
+                <table class="appointments-table">
+                    <thead>
+                        <tr><th>Status</th><th>Appointments</th><th>Share</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for row in by_status %}
+                            <tr>
+                                <td>{{ row.label }}</td>
+                                <td>{{ row.count }}</td>
+                                <td>{% if total_count %}{% widthratio row.count total_count 100 %}%{% else %}0%{% endif %}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

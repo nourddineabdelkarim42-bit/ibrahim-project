@@ -1,0 +1,272 @@
+/* Admin panel: sub-navigation, stat cards, bars, forms, detail pages.
+   Loaded together with appointments.css / employee.css / auth.css. */
+
+.admin-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #dddddd;
+}
+
+.admin-nav a {
+    color: #1f3a5f;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 14px;
+}
+
+.admin-nav a:hover {
+    text-decoration: underline;
+}
+
+.admin-nav a.active {
+    background-color: #1f3a5f;
+    color: #ffffff;
+}
+
+.admin-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.admin-heading-row h2 {
+    color: #1f3a5f;
+}
+
+/* Stat cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-top: 4px solid #1f3a5f;
+    padding: 18px;
+    text-decoration: none;
+    color: #222222;
+    display: block;
+}
+
+.stat-card:hover {
+    background-color: #f0f4f8;
+}
+
+.stat-card .stat-value {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    color: #1f3a5f;
+}
+
+.stat-card .stat-label {
+    display: block;
+    margin-top: 4px;
+    color: #555555;
+    font-size: 14px;
+}
+
+/* Bar rows (statistics breakdowns) */
+.panel {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.panel h3 {
+    color: #1f3a5f;
+    margin-bottom: 16px;
+}
+
+.panel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.bar-label {
+    width: 150px;
+    flex-shrink: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bar-track {
+    flex: 1;
+    height: 18px;
+    background-color: #e8edf2;
+}
+
+.bar-fill {
+    height: 100%;
+    background-color: #1f3a5f;
+    min-width: 2px;
+}
+
+.bar-count {
+    width: 40px;
+    text-align: right;
+    font-weight: bold;
+    color: #1f3a5f;
+    flex-shrink: 0;
+}
+
+/* Badges */
+.role-badge,
+.status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.role-badge-employee {
+    background-color: #e8edf2;
+    color: #1f3a5f;
+}
+
+.role-badge-admin {
+    background-color: #1f3a5f;
+    color: #ffffff;
+}
+
+.status-pending {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.status-done {
+    background-color: #2e7d32;
+    color: #ffffff;
+}
+
+/* Buttons / links styled as buttons */
+.btn-link {
+    display: inline-block;
+    border: 1px solid #1f3a5f;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    background-color: #ffffff;
+    color: #1f3a5f;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-link:hover {
+    background-color: #e8edf2;
+}
+
+.btn-danger-solid {
+    background-color: #c62828;
+    border-color: #c62828;
+    color: #ffffff;
+}
+
+.btn-danger-solid:hover {
+    background-color: #a51f1f;
+}
+
+.btn-primary-link {
+    background-color: #1f3a5f;
+    color: #ffffff;
+}
+
+.btn-primary-link:hover {
+    background-color: #162c48;
+}
+
+.text-muted {
+    color: #777777;
+    font-size: 14px;
+}
+
+/* Forms inside the admin panel reuse .form-group from auth.css */
+.admin-form-box {
+    max-width: 560px;
+}
+
+.admin-form-box select,
+.admin-form-box textarea {
+    width: 100%;
+    border: 1px solid #bbbbbb;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    background-color: #ffffff;
+}
+
+.admin-form-box input[type="checkbox"] {
+    width: auto;
+}
+
+.field-hint {
+    color: #666666;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* Appointment detail */
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.detail-item {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    padding: 14px;
+}
+
+.detail-item .detail-label {
+    display: block;
+    font-size: 13px;
+    color: #666666;
+    margin-bottom: 4px;
+}
+
+.history-list {
+    list-style: none;
+}
+
+.history-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+.history-list li:last-child {
+    border-bottom: none;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}

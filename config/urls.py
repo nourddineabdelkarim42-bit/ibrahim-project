@@ -24,4 +24,5 @@ urlpatterns = [
     path('', include('actions.urls')),
     path('', include('auth.urls')),
     path('', include('employeeActions.urls')),
+    path('', include('adminActions.urls')),
 ]

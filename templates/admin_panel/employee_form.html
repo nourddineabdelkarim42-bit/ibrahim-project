@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} - Municipality{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin_panel.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <section class="section" id="admin-employee-form">
+        <h2>{{ title }}</h2>
+        {% include "admin_panel/_messages.html" %}
+        {% include "admin_panel/_nav.html" %}
+
+        <div class="panel admin-form-box">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">Username</label>
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.full_name.id_for_label }}">Full name</label>
+                    {{ form.full_name }}
+                    {{ form.full_name.errors }}
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.email.id_for_label }}">Email</label>
+                        {{ form.email }}
+                        {{ form.email.errors }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.phone.id_for_label }}">Phone</label>
+                        {{ form.phone }}
+                        {{ form.phone.errors }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.role.id_for_label }}">Role</label>
+                    {{ form.role }}
+                    {{ form.role.errors }}
+                </div>
+
+                {% if form.password1 %}
+                    <div class="form-group">
+                        <label for="{{ form.password1.id_for_label }}">Password</label>
+                        {{ form.password1 }}
+                        {{ form.password1.errors }}
+                        <p class="field-hint">Your password must contain at least 8 characters.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+                        {{ form.password2 }}
+                        {{ form.password2.errors }}
+                    </div>
+                {% endif %}
+
+                {% if form.is_active %}
+                    <div class="form-group">
+                        <label for="{{ form.is_active.id_for_label }}">
+                            {{ form.is_active }} Active account
+                        </label>
+                        {% if form.is_active.help_text %}<p class="field-hint">{{ form.is_active.help_text }}</p>{% endif %}
+                        {{ form.is_active.errors }}
+                    </div>
+                {% endif %}
+
+                <div class="appointment-actions">
+                    <button type="submit" class="btn-auth" style="width:auto">{{ submit_label }}</button>
+                    <a class="btn-link" href="{% url 'admin_employees' %}">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} - Municipality{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin_panel.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <section class="section" id="admin-document-type-form">
+        <h2>{{ title }}</h2>
+        {% include "admin_panel/_messages.html" %}
+        {% include "admin_panel/_nav.html" %}
+
+        <div class="panel admin-form-box">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="{{ form.name.id_for_label }}">Name</label>
+                    {{ form.name }}
+                    {{ form.name.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.description.id_for_label }}">Description</label>
+                    {{ form.description }}
+                    {{ form.description.errors }}
+                </div>
+
+                <div class="appointment-actions">
+                    <button type="submit" class="btn-auth" style="width:auto">{{ submit_label }}</button>
+                    <a class="btn-link" href="{% url 'admin_document_types' %}">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+{% endblock %}

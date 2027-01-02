@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'databaseModels',
     'actions',
     'employeeActions',
+    'adminActions',
     'auth.apps.AuthConfig',
 ]
 

@@ -18,8 +18,8 @@
                 <li><a href="{% url 'home' %}#overview">Overview</a></li>
                 <li><a href="{% url 'book' %}">Book</a></li>
                 {% if user.is_authenticated %}
-                    {% if user.is_superuser or user.role == "EMPLOYEE" %}
-                        <li><a href="{% url 'manage_appointments' %}">Dashboard</a></li>
+                    {% if user.is_superuser or user.role == "ADMIN" %}
+                        <li><a href="{% url 'admin_statistics' %}">Admin Panel</a></li>
                     {% else %}
                         <li><a href="{% url 'appointments' %}">Appointments</a></li>
                     {% endif %}

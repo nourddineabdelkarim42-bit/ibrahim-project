@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Delete Appointment - Municipality{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin_panel.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <section class="section" id="admin-appointment-delete">
+        <h2>Delete appointment</h2>
+        {% include "admin_panel/_messages.html" %}
+        {% include "admin_panel/_nav.html" %}
+
+        <div class="panel">
+            <p>Are you sure you want to delete appointment <strong>{{ appointment.reference_number }}</strong> for {{ appointment.citizen }} ({{ appointment.document_type.name }}, {{ appointment.appointment_date|date:"Y-m-d" }})?</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="appointment-actions">
+                    <button type="submit" class="btn-link btn-danger-solid">Yes, delete</button>
+                    <a class="btn-link" href="{% url 'admin_appointment_detail' appointment.pk %}">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+{% endblock %}

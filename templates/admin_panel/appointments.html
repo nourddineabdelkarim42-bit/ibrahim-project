@@ -1,27 +1,37 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Manage Appointments - Municipality{% endblock %}
+{% block title %}All Appointments - Municipality{% endblock %}
 
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
     <link rel="stylesheet" href="{% static 'css/appointments.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
     <link rel="stylesheet" href="{% static 'css/employee.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin_panel.css' %}">
 {% endblock %}
 
 {% block content %}
 
-    <section class="section" id="manage-appointments">
-        <h2>Manage Appointments</h2>
-
-        {% if messages %}
-            {% for message in messages %}
-                <div class="message {{ message.tags }}">{{ message }}</div>
-            {% endfor %}
-        {% endif %}
+    <section class="section" id="admin-appointments">
+        <h2>All Appointments</h2>
+        {% include "admin_panel/_messages.html" %}
+        {% include "admin_panel/_nav.html" %}
 
         <form method="get" class="employee-filters">
             <input type="search" name="q" value="{{ query }}" placeholder="Search by reference, citizen or document type">
+            <select name="status">
+                <option value="" {% if not status_filter %}selected{% endif %}>All statuses</option>
+                {% for status in statuses %}
+                    <option value="{{ status.value }}" {% if status_filter == status.value %}selected{% endif %}>{{ status.label }}</option>
+                {% endfor %}
+            </select>
+            <select name="document_type">
+                <option value="" {% if not document_type_filter %}selected{% endif %}>All document types</option>
+                {% for document_type in document_types %}
+                    <option value="{{ document_type.pk }}" {% if document_type_filter == document_type.pk|stringformat:"s" %}selected{% endif %}>{{ document_type.name }}</option>
+                {% endfor %}
+            </select>
             <select name="period">
                 <option value="" {% if not period %}selected{% endif %}>All time</option>
                 <option value="day" {% if period == "day" %}selected{% endif %}>Last day</option>
@@ -29,8 +39,8 @@
                 <option value="month" {% if period == "month" %}selected{% endif %}>Last month</option>
             </select>
             <button type="submit" class="btn-action btn-approve">Search</button>
-            {% if query or period %}
-                <a href="{% url 'manage_appointments' %}">Clear</a>
+            {% if query or period or status_filter or document_type_filter %}
+                <a href="{% url 'admin_appointments' %}">Clear</a>
             {% endif %}
         </form>
 
@@ -52,35 +62,38 @@
                     <tbody>
                         {% for appointment in appointments %}
                             <tr>
-                                <td>{{ appointment.reference_number }}</td>
+                                <td><a href="{% url 'admin_appointment_detail' appointment.pk %}">{{ appointment.reference_number }}</a></td>
                                 <td>{{ appointment.citizen }}</td>
                                 <td>{{ appointment.document_type.name }}</td>
                                 <td>{{ appointment.appointment_date|date:"Y-m-d" }}</td>
                                 <td>{{ appointment.appointment_date|date:"l" }}</td>
                                 <td>{{ appointment.appointment_time|date:"H:i" }}</td>
-                                <td>{{ appointment.get_status_display }}</td>
+                                <td><span class="status-badge status-{{ appointment.status|lower }}">{{ appointment.get_status_display }}</span></td>
                                 <td>
                                     <div class="appointment-actions">
+                                        <a class="btn-link" href="{% url 'admin_appointment_detail' appointment.pk %}">View</a>
                                         {% if appointment.status == statuses.PENDING %}
-                                            <form method="post" action="{% url 'approve_appointment' appointment.pk %}">
+                                            <form method="post" action="{% url 'admin_appointment_approve' appointment.pk %}">
                                                 {% csrf_token %}
+                                                <input type="hidden" name="next" value="{% url 'admin_appointments' %}">
                                                 <button type="submit" class="btn-action btn-approve">Approve</button>
                                             </form>
-                                            <form method="post" action="{% url 'cancel_appointment' appointment.pk %}">
+                                            <form method="post" action="{% url 'admin_appointment_cancel' appointment.pk %}">
                                                 {% csrf_token %}
+                                                <input type="hidden" name="next" value="{% url 'admin_appointments' %}">
                                                 <button type="submit" class="btn-action btn-cancel">Cancel</button>
                                             </form>
                                         {% elif appointment.status == statuses.APPROVED %}
-                                            <form method="post" action="{% url 'done_appointment' appointment.pk %}">
+                                            <form method="post" action="{% url 'admin_appointment_done' appointment.pk %}">
                                                 {% csrf_token %}
+                                                <input type="hidden" name="next" value="{% url 'admin_appointments' %}">
                                                 <button type="submit" class="btn-action btn-done">Set as Done</button>
                                             </form>
-                                            <form method="post" action="{% url 'cancel_appointment' appointment.pk %}">
+                                            <form method="post" action="{% url 'admin_appointment_cancel' appointment.pk %}">
                                                 {% csrf_token %}
+                                                <input type="hidden" name="next" value="{% url 'admin_appointments' %}">
                                                 <button type="submit" class="btn-action btn-cancel">Cancel</button>
                                             </form>
-                                        {% else %}
-                                            <span>-</span>
                                         {% endif %}
                                     </div>
                                 </td>
@@ -89,7 +102,7 @@
                     </tbody>
                 </table>
             </div>
-        {% elif query or period %}
+        {% elif query or period or status_filter or document_type_filter %}
             <p>No appointments found.</p>
         {% else %}
             <p>No appointments yet.</p>

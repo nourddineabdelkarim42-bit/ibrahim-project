@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Appointment {{ appointment.reference_number }} - Municipality{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/appointments.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/employee.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin_panel.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <section class="section" id="admin-appointment-detail">
+        <h2>Appointment {{ appointment.reference_number }}</h2>
+        {% include "admin_panel/_messages.html" %}
+        {% include "admin_panel/_nav.html" %}
+
+        <div class="detail-grid">
+            <div class="detail-item">
+                <span class="detail-label">Citizen</span>
+                {{ appointment.citizen }} ({{ appointment.citizen.username }})
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Document type</span>
+                {{ appointment.document_type.name }}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Date</span>
+                {{ appointment.appointment_date|date:"Y-m-d" }} ({{ appointment.appointment_date|date:"l" }})
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Time</span>
+                {{ appointment.appointment_time|date:"H:i" }}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Status</span>
+                <span class="status-badge status-{{ appointment.status|lower }}">{{ appointment.get_status_display }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Booked on</span>
+                {{ appointment.created_at|date:"Y-m-d H:i" }}
+            </div>
+        </div>
+
+        {% if appointment.notes %}
+            <div class="panel">
+                <h3>Notes</h3>
+                <p>{{ appointment.notes }}</p>
+            </div>
+        {% endif %}
+
+        <div class="panel">
+            <h3>Actions</h3>
+            <div class="appointment-actions">
+                {% if appointment.status == statuses.PENDING %}
+                    <form method="post" action="{% url 'admin_appointment_approve' appointment.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'admin_appointment_detail' appointment.pk %}">
+                        <button type="submit" class="btn-action btn-approve">Approve</button>
+                    </form>
+                    <form method="post" action="{% url 'admin_appointment_cancel' appointment.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'admin_appointment_detail' appointment.pk %}">
+                        <button type="submit" class="btn-action btn-cancel">Cancel</button>
+                    </form>
+                {% elif appointment.status == statuses.APPROVED %}
+                    <form method="post" action="{% url 'admin_appointment_done' appointment.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'admin_appointment_detail' appointment.pk %}">
+                        <button type="submit" class="btn-action btn-done">Set as Done</button>
+                    </form>
+                    <form method="post" action="{% url 'admin_appointment_cancel' appointment.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'admin_appointment_detail' appointment.pk %}">
+                        <button type="submit" class="btn-action btn-cancel">Cancel</button>
+                    </form>
+                {% endif %}
+                <a class="btn-link btn-danger-solid" href="{% url 'admin_appointment_delete' appointment.pk %}">Delete</a>
+                <a class="btn-link" href="{% url 'admin_appointments' %}">Back to appointments</a>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>History</h3>
+            {% if history %}
+                <ul class="history-list">
+                    {% for item in history %}
+                        <li>
+                            <strong>{{ item.get_old_status_display|default:"-" }} &rarr; {{ item.get_new_status_display }}</strong>
+                            <span class="text-muted">by {{ item.changed_by }} on {{ item.created_at|date:"Y-m-d H:i" }}</span>
+                            {% if item.comment %}<br>{{ item.comment }}{% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">No history recorded.</p>
+            {% endif %}
+        </div>
+    </section>
+
+{% endblock %}

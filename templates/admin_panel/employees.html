@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Employees - Municipality{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/appointments.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/employee.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin_panel.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <section class="section" id="admin-employees">
+        <div class="admin-heading-row">
+            <h2>Employees</h2>
+            <a class="btn-link btn-primary-link" href="{% url 'admin_employee_create' %}">Add employee</a>
+        </div>
+        {% include "admin_panel/_messages.html" %}
+        {% include "admin_panel/_nav.html" %}
+
+        <form method="get" class="employee-filters">
+            <input type="search" name="q" value="{{ query }}" placeholder="Search by username, name, email or phone">
+            <select name="role">
+                <option value="" {% if not role_filter %}selected{% endif %}>All roles</option>
+                <option value="EMPLOYEE" {% if role_filter == "EMPLOYEE" %}selected{% endif %}>Employees</option>
+                <option value="ADMIN" {% if role_filter == "ADMIN" %}selected{% endif %}>Admins</option>
+            </select>
+            <button type="submit" class="btn-action btn-approve">Search</button>
+            {% if query or role_filter %}
+                <a href="{% url 'admin_employees' %}">Clear</a>
+            {% endif %}
+        </form>
+
+        {% if employees %}
+            <div class="table-wrapper">
+                <table class="appointments-table">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Full name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for employee in employees %}
+                            <tr>
+                                <td>{{ employee.username }}{% if employee.pk == user.pk %} <span class="text-muted">(you)</span>{% endif %}</td>
+                                <td>{{ employee.full_name|default:"-" }}</td>
+                                <td>{{ employee.email|default:"-" }}</td>
+                                <td>{{ employee.phone|default:"-" }}</td>
+                                <td><span class="role-badge role-badge-{{ employee.role|lower }}">{{ employee.get_role_display }}</span></td>
+                                <td>{% if employee.is_active %}Active{% else %}Inactive{% endif %}</td>
+                                <td>{{ employee.date_joined|date:"Y-m-d" }}</td>
+                                <td>
+                                    <div class="appointment-actions">
+                                        <a class="btn-link" href="{% url 'admin_employee_edit' employee.pk %}">Edit</a>
+                                        <form method="post" action="{% url 'admin_employee_toggle_active' employee.pk %}">
+                                            {% csrf_token %}
+                                            {% if employee.is_active %}
+                                                <button type="submit" class="btn-action btn-cancel">Deactivate</button>
+                                            {% else %}
+                                                <button type="submit" class="btn-action btn-approve">Activate</button>
+                                            {% endif %}
+                                        </form>
+                                        {% if employee.pk != user.pk %}
+                                            <a class="btn-link btn-danger-solid" href="{% url 'admin_employee_delete' employee.pk %}">Delete</a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% elif query or role_filter %}
+            <p>No employees found.</p>
+        {% else %}
+            <p>No employees yet. <a href="{% url 'admin_employee_create' %}">Add the first employee</a>.</p>
+        {% endif %}
+    </section>
+
+{% endblock %}
